@@ -7,4 +7,10 @@ export class PeopleAccount extends DioAccount {
     super(name, accountNumber)
     this.doc_id = doc_id
   }
+
+  deposit(value: number): void {
+    if (this.validateStatus()) {
+      this.setBalance(this.getBalance() + value)
+    }
+  }
 }
